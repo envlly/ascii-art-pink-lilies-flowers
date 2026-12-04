@@ -4,16 +4,34 @@
 <meta charset="utf-8">
 <title>For kevin :3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=DotGothic16&family=Zen+Maru+Gothic:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#140a16;--ink:#ffd6e8;--sub:#e79ac0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#pl{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(260px,calc(100vw - 28px));box-sizing:border-box;padding:12px 14px 10px 24px;overflow:hidden;
+ background:#fdf9f1;background-image:linear-gradient(90deg,#f9e4ea 0 14px,transparent 14px),repeating-linear-gradient(transparent 0 26px,#d6e6f2 26px 27px);
+ border:2px solid #d28b96;border-radius:16px;box-shadow:4px 4px 0 #f3c3d0;color:#4a2f3d;font:500 12px/1.35 "Zen Maru Gothic","DotGothic16",sans-serif;z-index:5}
+#pl-head{display:block;width:100%;padding:5px 10px;cursor:pointer;font:11px "DotGothic16",monospace;color:#e07aa6;text-align:center;
+ background:repeating-linear-gradient(135deg,#fbd9e6 0 8px,#fdeaf1 8px 16px);border:2px solid #e08fb4;border-radius:999px}
+#pl-list{list-style:none;margin:10px 0 0;padding:0}
+#pl-list li{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:start;padding:8px 0 7px;border-bottom:1.5px dotted #efb5c8;cursor:pointer}
+#pl-list .n{color:#e58fb4;font-family:"DotGothic16",monospace}
+#pl-list .d{color:#c9a0b0;font-family:"DotGothic16",monospace;text-align:right}
+#pl-list li:hover .t,#pl-list li.playing .t{color:#d2547f}
+#pl.min #pl-list{display:none}
+#pl::after{content:"♡";position:absolute;right:10px;bottom:6px;font-size:14px;color:#f4a9c4;pointer-events:none;animation:plf 4s ease-in-out infinite}
+@keyframes plf{50%{transform:translateY(-5px);opacity:.5}}
+@media (prefers-reduced-motion:reduce){#pl::after{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Animation ASCII : un lys rose animé en 3D, puis un second lys et la lettre K avec un coeur"></canvas>
+<aside id="pl" aria-label="Playlist">
+  <button id="pl-head" type="button">♫ playlist ~ side A ♫</button>
+  <ol id="pl-list"></ol>
+</aside>
 
 <script>
 const ART_COLUMNS=58,ART_ROWS=46;
@@ -284,6 +302,33 @@ function frame(now){
  requestAnimationFrame(frame)}
 addEventListener("pointerdown",()=>{paused=!paused});
 resize();requestAnimationFrame(frame);
+</script>
+<script>
+/* Playlist : ajoute "src" (fichier mp3) pour jouer dans la page, et "time" pour la durée */
+const TRACKS=[
+ {title:"amour plastique",artist:"videoclub",src:"",time:"",url:"https://www.youtube.com/results?search_query=videoclub+amour+plastique"},
+ {title:"cry",artist:"cigarettes after sex",src:"",time:"",url:"https://www.youtube.com/results?search_query=cigarettes+after+sex+cry"}
+];
+(function(){
+ const box=document.getElementById("pl"),list=document.getElementById("pl-list"),audio=new Audio();let cur=-1;
+ box.addEventListener("pointerdown",e=>e.stopPropagation());
+ document.getElementById("pl-head").addEventListener("click",()=>box.classList.toggle("min"));
+ const rows=TRACKS.map((t,i)=>{
+  const li=document.createElement("li"),n=document.createElement("span"),x=document.createElement("span"),d=document.createElement("span");
+  li.tabIndex=0;n.className="n";n.textContent=String(i+1).padStart(2,"0");
+  x.className="t";x.textContent=t.title+" — "+t.artist;
+  d.className="d";d.textContent=t.time||(t.src?"▶":"↗");
+  li.append(n,x,d);list.append(li);
+  const go=()=>{
+   if(!t.src){window.open(t.url,"_blank","noopener");return}
+   if(cur===i&&!audio.paused){audio.pause();mark(-1);return}
+   audio.src=t.src;audio.play();mark(i)};
+  li.addEventListener("click",go);
+  li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  return{li,go}});
+ function mark(i){cur=i;rows.forEach((r,j)=>r.li.classList.toggle("playing",j===i))}
+ audio.addEventListener("ended",()=>{const nx=rows.findIndex((_,j)=>j>cur&&TRACKS[j].src);nx>=0?rows[nx].go():mark(-1)});
+})();
 </script>
 </body>
 </html>
