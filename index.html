@@ -10,29 +10,12 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#cap,#fin{position:fixed;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.4s ease;text-shadow:0 2px 14px #140a16,0 0 4px #140a16}
-#cap{bottom:calc(28px + env(safe-area-inset-bottom,0px));font-style:italic;font-size:clamp(1.1rem,3.4vw,1.6rem);color:var(--sub);padding:0 16px}
-#fin{bottom:calc(20px + env(safe-area-inset-bottom,0px));padding:34px 18px 4px;background:linear-gradient(transparent,rgba(20,10,22,.78) 45%)}
-#fin h1{margin:0 0 4px;font-weight:600;font-style:italic;font-size:clamp(2rem,7vw,3.6rem);letter-spacing:.01em}
-#fin p{margin:4px auto;max-width:30em;font-size:clamp(1.1rem,3.2vw,1.45rem);line-height:1.45;color:var(--sub)}
-.on{opacity:1!important}
-#hint{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font-size:.95rem;font-style:italic;color:var(--sub);opacity:.75;animation:h 1s ease 9s forwards}
-@keyframes h{to{opacity:0}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Animation ASCII : un lys rose animé en 3D, puis un second lys et la lettre K avec un coeur"></canvas>
-<div id="cap"></div>
-<div id="fin"><h1 id="t"></h1><p id="m"></p><p id="f"></p></div>
-<div id="hint">touche l’écran pour mettre en pause</div>
 
 <script>
-/* ====== À PERSONNALISER ====== */
-const TITLE="Pour toi";
-const MESSAGE="Un lys rose pour te dire merci d’être là. Il fleurit rien que pour toi.";
-const FROM="— avec tendresse";
-const CAPS=["","Et au milieu, une fleur qui s’ouvre…",""];
-/* ============================= */
 const ART_COLUMNS=58,ART_ROWS=46;
 function makeArt(draw,rows=ART_ROWS){
  const surface=document.createElement("canvas");surface.width=ART_COLUMNS;surface.height=rows;
@@ -82,8 +65,6 @@ function drawLetter(art,w,h){
 }
 const RAMP=" .:-=+*#%@";
 const IMG1=makeArt(drawLily,26),IMG2=makeArt(drawLetter);
-document.getElementById("t").textContent=TITLE;document.getElementById("m").textContent=MESSAGE;document.getElementById("f").textContent=FROM;
-
 const NU=38,NV=13,T3=2*Math.PI/3,FIRST_DURATION=10,FNU=44,FNV=17;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeO=t=>1-Math.pow(1-t,3);
 const hash=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
@@ -245,7 +226,7 @@ function updateFirstParticles(t){
 const HOLD=[FIRST_DURATION,12,13],TR=4.5,CYCLE=HOLD.reduce((s,h)=>s+h+TR,0);
 const ALPHA=[[0,0,0,1],[.4,.4,1,0],[0,1,0,0]],SIZEM=[[1,1,.7,1],[.6,.6,1,0],[0,1,0,0]],PITCH=[.1,.5,.2];
 function state(t){let tt=t%CYCLE;for(let s=0;s<3;s++){if(tt<HOLD[s])return{a:s,b:s,p:0,tt};tt-=HOLD[s];if(tt<TR)return{a:s,b:(s+1)%3,p:tt/TR,tt:0};tt-=TR}}
-let time=0,spin=0,last=performance.now(),paused=false,shown=-1;
+let time=0,spin=0,last=performance.now(),paused=false;
 if(matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){time=HOLD[0]+TR+HOLD[1]+TR+4;paused=true}
 const A=[0,0,0],Bt=[0,0,0];
 function tgt(s,i,o){
@@ -259,7 +240,6 @@ function tgt(s,i,o){
 function cloud(i,o){const p=phs[i];o[0]=cl[3*i]+Math.sin(time*.35+p)*16;o[1]=cl[3*i+1]+Math.cos(time*.3+p*2)*16;o[2]=cl[3*i+2]+Math.sin(time*.25+p*3)*16}
 
 const sx=new Float32Array(N),sy=new Float32Array(N),ss=new Float32Array(N),sa=new Float32Array(N),bk=new Uint8Array(N),ord=new Uint16Array(N),NB=64,cnt=new Uint32Array(NB+1);
-const capEl=document.getElementById("cap"),finEl=document.getElementById("fin");
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused){time+=dt;spin+=dt*.45}
  const st=state(time),fade=clamp(time/2.5);
@@ -301,8 +281,6 @@ function frame(now){
  for(let q=0;q<cnt[NB];q++){const i=ord[q],s=ss[i];if(s<1.2||sx[i]<-20||sx[i]>W+20||sy[i]<-20||sy[i]>H+20)continue;
   if(Math.abs(sa[i]-la)>.04){ctx.globalAlpha=sa[i];la=sa[i]}
   ctx.drawImage(atlas,CH[i]*SP,COL[i]*SP,SP,SP,sx[i]-s/2,sy[i]-s/2,s,s)}
- const dom=st.p<.5?st.a:st.b;
- if(dom!==shown){shown=dom;capEl.textContent=CAPS[dom];capEl.classList.toggle("on",dom===1);finEl.classList.toggle("on",dom===2)}
  requestAnimationFrame(frame)}
 addEventListener("pointerdown",()=>{paused=!paused});
 resize();requestAnimationFrame(frame);
