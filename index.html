@@ -21,7 +21,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Animation ASCII : une rose, un lys rose en 3D et la lettre K avec un coeur"></canvas>
+<canvas id="c" aria-label="Animation ASCII : un lys rose, sa version 3D et la lettre K avec un coeur"></canvas>
 <div id="cap"></div>
 <div id="fin"><h1 id="t"></h1><p id="m"></p><p id="f"></p></div>
 <div id="hint">touche l’écran pour mettre en pause</div>
@@ -34,27 +34,44 @@ const FROM="— avec tendresse";
 const CAPS=["","Et au milieu, une fleur qui s’ouvre…",""];
 /* ============================= */
 const ART_COLUMNS=58,ART_ROWS=46;
-function makeArt(draw){
- const surface=document.createElement("canvas");surface.width=ART_COLUMNS;surface.height=ART_ROWS;
- const art=surface.getContext("2d");draw(art,ART_COLUMNS,ART_ROWS);
- const pixels=art.getImageData(0,0,ART_COLUMNS,ART_ROWS).data;
- return Array.from({length:ART_ROWS},(_,y)=>{
+function makeArt(draw,rows=ART_ROWS){
+ const surface=document.createElement("canvas");surface.width=ART_COLUMNS;surface.height=rows;
+ const art=surface.getContext("2d");draw(art,ART_COLUMNS,rows);
+ const pixels=art.getImageData(0,0,ART_COLUMNS,rows).data;
+ return Array.from({length:rows},(_,y)=>{
   let row="";
   for(let x=0;x<ART_COLUMNS;x++)row+=RAMP[Math.floor(pixels[(y*ART_COLUMNS+x)*4+3]/255*9)];
   return row;
  });
 }
-function drawRose(art,w,h){
- art.fillStyle=art.strokeStyle="#fff";art.lineWidth=1.6;art.lineCap="round";art.lineJoin="round";
- art.beginPath();art.moveTo(29,20);art.bezierCurveTo(27,27,32,34,29,44);art.stroke();
- art.beginPath();art.moveTo(29,31);art.bezierCurveTo(24,27,20,28,17,25);art.bezierCurveTo(21,24,26,26,29,29);art.fill();
- art.beginPath();art.moveTo(29,36);art.bezierCurveTo(34,31,38,32,41,29);art.bezierCurveTo(38,35,34,38,29,38);art.fill();
- art.beginPath();art.ellipse(29,14,9,7.5,0,0,Math.PI*2);art.fill();
- art.beginPath();art.ellipse(24,14,5,6.5,-.35,0,Math.PI*2);art.fill();
- art.beginPath();art.ellipse(34,14,5,6.5,.35,0,Math.PI*2);art.fill();
- art.beginPath();art.ellipse(29,11,5.5,5,0,Math.PI,Math.PI*2);art.fill();
- art.beginPath();art.arc(29,14,4.2,.25,Math.PI*1.8);art.stroke();
- art.beginPath();art.moveTo(29,20);art.bezierCurveTo(24,18,23,15,25,12);art.stroke();
+function drawLily(art){
+ art.fillStyle=art.strokeStyle="#fff";art.lineWidth=.8;art.lineCap="round";art.lineJoin="round";
+ function petal(first,second,third){
+  art.beginPath();art.moveTo(29,14);art.bezierCurveTo(...first);art.bezierCurveTo(...second);art.bezierCurveTo(...third);
+  art.closePath();art.globalAlpha=.72;art.fill();art.globalAlpha=.9;art.stroke();
+ }
+ petal([24,9,17,1,13,2],[9,3,14,9,21,11],[24,12,27,13,29,14]);
+ petal([34,9,41,1,45,2],[49,3,44,9,37,11],[34,12,31,13,29,14]);
+ petal([22,13,12,7,6,8],[0,9,2,16,6,17],[12,17,21,15,29,14]);
+ petal([36,13,46,7,52,8],[58,9,56,16,52,17],[46,17,37,15,29,14]);
+ petal([23,17,18,22,15,26],[11,29,8,24,13,20],[18,17,25,15,29,14]);
+ petal([35,17,40,22,43,26],[47,29,50,24,45,20],[40,17,33,15,29,14]);
+ art.globalAlpha=.55;art.lineWidth=.55;
+ [[17,3],[3,10],[55,10],[16,25],[42,25],[41,3]].forEach(([x,y])=>{
+  art.beginPath();art.moveTo(29,14);art.quadraticCurveTo((29+x)/2,(14+y)/2,x,y);art.stroke();
+ });
+ art.globalAlpha=.8;
+ [[24,11],[25,12],[26,13],[27,12],[32,12],[33,11],[34,10],[35,11],
+  [20,10],[21,11],[37,12],[38,11],[20,15],[22,14],[36,15],[39,14],
+  [23,18],[24,17],[34,18],[35,17]].forEach(([x,y])=>{
+   art.beginPath();art.arc(x,y,.38,0,Math.PI*2);art.fill();
+  });
+ art.globalAlpha=1;art.lineWidth=.65;
+ [[29,14,31,5],[29,14,25,8],[30,14,34,7],[30,14,37,10],[28,14,23,11]].forEach(([x1,y1,x2,y2])=>{
+  art.beginPath();art.moveTo(x1,y1);art.lineTo(x2,y2);art.stroke();
+  art.beginPath();art.ellipse(x2,y2,1.05,.5,Math.atan2(y2-y1,x2-x1),0,Math.PI*2);art.fill();
+ });
+ art.fillStyle="#fff";art.beginPath();art.arc(30,14,1.05,0,Math.PI*2);art.fill();
 }
 function drawLetter(art,w,h){
  art.fillStyle="#fff";art.font='italic 600 38px Georgia, "Times New Roman", serif';
@@ -64,7 +81,7 @@ function drawLetter(art,w,h){
  art.bezierCurveTo(2,-11,8,-11,9,-6);art.bezierCurveTo(10,-1,4,4,0,7);art.fill();art.restore();
 }
 const RAMP=" .:-=+*#%@";
-const IMG1=makeArt(drawRose),IMG2=makeArt(drawLetter);
+const IMG1=makeArt(drawLily,26),IMG2=makeArt(drawLetter);
 document.getElementById("t").textContent=TITLE;document.getElementById("m").textContent=MESSAGE;document.getElementById("f").textContent=FROM;
 
 const NU=38,NV=13,T3=2*Math.PI/3;
@@ -83,7 +100,17 @@ PAL.forEach((c,r)=>{a.fillStyle=c;for(let q=1;q<10;q++)a.fillText(RAMP[q],q*SP+S
 const parse=rows=>{const cells=[];rows.forEach((s,r)=>{for(let c=0;c<s.length;c++){const lv=RAMP.indexOf(s[c]);if(lv>0)cells.push([c,r,lv])}});return{C:rows[0].length,R:rows.length,cells}};
 const srcs=[parse(IMG1),parse(IMG2)];
 const grp=[],chI=[],colI=[],szB=[],loc=[];
-srcs.forEach((s,g)=>s.cells.forEach(c=>{grp.push(g);chI.push(c[2]);colI.push(Math.min(15,(g?5:3)+c[2]));loc.push(c);szB.push(0)}));
+const lilyStamens=[[29,14,31,5],[29,14,25,8],[30,14,34,7],[30,14,37,10],[28,14,23,11]];
+srcs.forEach((s,g)=>s.cells.forEach(c=>{
+ grp.push(g);chI.push(c[2]);
+ const filament=g===0&&lilyStamens.some(([x1,y1,x2,y2])=>{
+  const dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((c[0]-x1)*dx+(c[1]-y1)*dy)/(dx*dx+dy*dy)));
+  return Math.hypot(c[0]-x1-t*dx,c[1]-y1-t*dy)<.75;
+ });
+ const anther=g===0&&lilyStamens.some(([, ,x,y])=>Math.hypot(c[0]-x,c[1]-y)<1.4);
+ const center=g===0&&Math.hypot(c[0]-30,c[1]-14)<1.5;
+ colI.push(anther?21:filament||center?17:Math.min(15,(g?5:3)+c[2]));
+ loc.push(c);szB.push(0)}));
 const NI=grp.length;
 
 /* particules : lys */
