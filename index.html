@@ -29,7 +29,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <body>
 <canvas id="c" aria-label="Animation ASCII : un lys rose animé en 3D, puis un second lys et la lettre K avec un coeur"></canvas>
 <aside id="pl" aria-label="Playlist">
-  <button id="pl-head" type="button">♫ playlist ~ side A ♫</button>
+  <button id="pl-head" type="button">♫ playlist ♫</button>
   <ol id="pl-list"></ol>
 </aside>
 
@@ -304,10 +304,10 @@ addEventListener("pointerdown",()=>{paused=!paused});
 resize();requestAnimationFrame(frame);
 </script>
 <script>
-/* Playlist : ajoute "src" (fichier mp3) pour jouer dans la page, et "time" pour la durée */
+/* Playlist : src pointe vers un MP3 local, et time affiche sa durée */
 const TRACKS=[
- {title:"amour plastique",artist:"videoclub",src:"",time:"",url:"https://www.youtube.com/results?search_query=videoclub+amour+plastique"},
- {title:"cry",artist:"cigarettes after sex",src:"",time:"",url:"https://www.youtube.com/results?search_query=cigarettes+after+sex+cry"}
+ {title:"amour plastique",artist:"videoclub",src:"audio/amour-plastique.mp3",time:""},
+ {title:"cry",artist:"cigarettes after sex",src:"audio/cry.mp3",time:""}
 ];
 (function(){
  const box=document.getElementById("pl"),list=document.getElementById("pl-list"),audio=new Audio();let cur=-1;
@@ -320,7 +320,6 @@ const TRACKS=[
   d.className="d";d.textContent=t.time||(t.src?"▶":"↗");
   li.append(n,x,d);list.append(li);
   const go=()=>{
-   if(!t.src){window.open(t.url,"_blank","noopener");return}
    if(cur===i&&!audio.paused){audio.pause();mark(-1);return}
    audio.src=t.src;audio.play();mark(i)};
   li.addEventListener("click",go);
