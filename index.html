@@ -21,7 +21,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Animation 3D en caractères ASCII : deux dessins et un lys rose qui s’épanouit"></canvas>
+<canvas id="c" aria-label="Animation ASCII : une rose, un lys rose en 3D et la lettre K avec un coeur"></canvas>
 <div id="cap"></div>
 <div id="fin"><h1 id="t"></h1><p id="m"></p><p id="f"></p></div>
 <div id="hint">touche l’écran pour mettre en pause</div>
@@ -31,12 +31,43 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 const TITLE="Pour toi";
 const MESSAGE="Un lys rose pour te dire merci d’être là. Il fleurit rien que pour toi.";
 const FROM="— avec tendresse";
-const CAPS=["","Deux dessins, un seul souffle.","Et au milieu, une fleur qui s’ouvre…",""];
+const CAPS=["","Et au milieu, une fleur qui s’ouvre…",""];
 /* ============================= */
-const IMG1=["                                   ..:--==--:-  .                                                                       ", "                                ..-:-:::-=-----=+=-::.:                                   :.                            ", "                            .:.::::::::---:-:::-=-:::.:::.                          .::::.::-:-.                        ", "                          .:.:::-:-::::---:-::::--::-::::::                    :::.:.:---:::-::::     :                 ", "                         .=::::-.:::-:::--==-=-=+=-==-===-=-:                 :::::=:==+-:-:=-===::=+::.                ", "                        .----:.   :.::::--:-----=------==------.         ..-:::---------------=+=------:                ", "                        .--:.:      ::::-------:=----=-==--------        ::----==-----:::::-::--: .:.:..                ", "                         .-:.:      :::-:::-:::---::-::---:::-:--      ::::::::--::-::-::::.:---:                       ", "                          .:::      :----=-------:::::-===-----==:    :-----::---:.-++---::.:::-=:                      ", "                                    :----------===------=------==--..:-==--:-----++++*++------==-:                      ", "                                    .:--=----:----=::::---:----==--:----:::.::::-=====-:::::::-:.                       ", "                                     .:---:-:::::-=====:::-:.::---:::::::::.::-========-:::.-:.                         ", "                                    :--===---:::-=+==*+=:--=---=+=-----*#+--=**++==++*+-::::-.                          ", "                                    :.--------=***#**=****-=--+@%-:--:-+-+*+**+*#****+=----:--.                         ", "                  :.:.:====:.:.:.   -:-===--.=:=======#====:--*@#=----=-+=======+===-:::--:--:.                         ", "                .--:::::---::::-::  ::::--:-:::-======%*====-:%%*=::::-====-==========::-::.                            ", "          .:.:.--:::----==------:::::.--=---:::-+===+@@@@@@=:+@@*--:---===**#@@@@%+===::---.                            ", "         :----:-=-------==------=-*##=--=--+--=##***+@@@@@#**#@%+=----*##%@@@@%***##*--=-::.                            ", "       .:=-:::--+==----=----:----:-==-====::.=:======%@@@%==-===-=---====#+%@@======.:-=---:-:-===-=---.                ", "     .:::--::::-:--:::::-:::.:===--==-----::.::---===#%@%*==-===*+:::===*%#%@#=====:::---:::-:---::::---:               ", "    .:----::.::-===::==========+*+====+=---:.==--===+@@*%*==-:+@@*::==*#@@@@#====-:----=-------=----::::---.:.          ", "  -----===+******+*+-------++++***##**+#*=---+*##**++#%*+=***+%@%+=+=*+**@@#+*==+#*---===-----===------=---:---.        ", " -=--:=+***+++--::::----=-::-++=+==#==%#++--::-+*+++:===++*=:+@@+-==+=++#+:-=*#@@##::::::::::--==-----=+=----=--:       ", " :-::-====-:.:::-:-:::-:---::::====###%%%%==:::-====::===:==-=**::=====-::==%%%%*==:-::-::=:::::::.:.--=-:::::::::.:    ", " -::=-==---:.::::--.::-:::-::::::-===%@@@@@@++---:===::++=:=:--::-++======+#%@#+==:+--+====-==--==:::::::::::----:::::  ", "---++++-==:-:::-.    .:::.    .:=-+*+-=%#@@@%+***=----=*#***-**=-*++++++#*++*++*##***#####****##**+++---=----=---:::::  ", "===**-::::.                     :--=-::==-*=====++--:--+=++=-=::=+==-=**++===+@%%%#@#@@#*==-==+++++++:::::---===--:---- ", ":-:-:.-.                      .-=--::.:-::::.::---=::-=====:-======:========#%%%%%%%#%%#%%=-========:::--::::-:--:.:.:::", " -:::::                    :.::--:::::===--:-==:-::==:======-===--::-+=+=+%%@@@@@@%%%%+====-===-::.::--=-:::::---:::::::", "  .---                   :------------**#*%#*#**=---+*###*++++=+*###++**##*@@@@@@@@%+++***+=++--=------+-::.:::===-=-==:", "  ::---.               .:=--------:+*+++++++-==+*=:+*=#=+-=*+*+++-=#===#*##*@#*====+=-=+=-=:::-=-..:.::-:::::-:=-::=--=:", "   ..:::              ::==----:::-===-===###=#%%*===##%*--::-=====-:::=====-========-:::::::--::.      ......::--:.==:-:", "                     .::---:::.--=======+====%%+++=====-:==:.-:=+===::-::=====-::-:-::---::.                      .:::. ", "                    :---===-::-=+*+**=+##@@@@@@@@%#====+*++:.-=%%##****+=+-::-===+=-:-:                         .:--:-. ", "                   :----==----=****==***#@#@####*+=******++----+##==##%#*+*+**+**=++---.                         :...:  ", "                  :-----==-::::======-======-===+=======-:-:-::==###%%%%%%=*====-:::::-=.                               ", "                   :::::---:.::=============-====-:=::::--::.-:-==#%%%%%%*=#======::::-:                                ", "                  -:----=--:.:=**++=:.::::-:=---+=----=-=-::.--:-+%+=#%%##*+**=+**=::::=-                               ", "                  :--:------=+**+------===------=---::::::  :-------***#+=====***=-----=--:                             ", "                  ::::::::======::::---===--:--:-:::::...   ..:-::::-::-=========-:::::==-:                             ", "                  :.:.:::-=====:::::::::--::.:.:::.:           .::::::--::========::::---::                             ", "                   ::.:-=+====:--::::.::::::.:.                  :.:::-=--:.::===-::---=-::                             ", "                   --+####*#*##*---:-::.                            :.:-::::--=*#=-----=---                             ", "                  -.:====+=====:--=--.:                              .-==--:--::--::--==::-:                            ", "                   :==========::::                                     :-:-::::-:::-::--:::                             ", "                   .::===++==::::                                       .:---:-=-::::--=:-:                             ", "                      :-+#+*--::.                                         ::---==------=:.                              ", "                        :::==+---=                                        :-===+==::::-+-:                              ", "                           :.:::=:                                          :::-:-=::::-:                               ", "                            .:.::                                           ::-:-=::.-:-.                               ", "                                                                            -===++---::                                 ", "                                                                          :--::=-::-.:                                  "], IMG2=["           -----*+---=-+++*----                                                                                         ", "        --=-=-              ---*-                                                                                       ", "      :*= -                    - *=.                                                                                    ", "    :-#:                         :*+:                                                                                   ", "    :-.                           :+--                                                                                  ", "    =:       -====-           -=--.=-+                                                                                  ", "   .==.     =#%*=-++       -+ -=----##=                                                                                 ", "    ==.            +#       -+-  .+-+==                                                        -=-----=: .=.            ", "    :-*.           *-       -++= .+-#%=                                                      =--=-----=--==--==         ", "     -.==+::::::+%# -       +=*+ ++=++-                                                   :=* --            -:--+-:     ", "       :.:==+===: :         *+=#-+**=*.                                                   *+                    : =--   ", "                       -    +-+=--=---  :=.                                               +-        ---            -+=  ", "                 --+-=+    --+-=-=*#=   :**-                                              -+      =--#*-            -=- ", "               -*++===-   =+=+ ====:    :***                                              -=+      -+**-             *=-", "              +@*@@@@*+   *+---==*-:  :*-*@@+                                               +=--    *--              =#*", "      --.--   ++**#@+*-  +---=%@+-- .*@*+@@@+                                                  ---=-                  *@", "    -+:-=-=+#:======:+- +*#+%@-+- +#*%#+-==++           +++++:                                           :::::       +==", "   .*-.  -:=*===*=-*:: +*=++*--: .+=+=+%**=+:           ::::+=                     +=                   -=:::=.      +-+", "    :-=   - =-+ =+-   +--+=%+-   =*--=**-+=.                =                     --=                    .==.-.      =--", "            =-++ -- -*+--+*-    #%#--*=*+*.               --                     ---=                        +.     +=+ ", "=-          =-=+   +-==+++=    ====+-*=:             --=--                    -=-==%*-                      -=.    +=*- ", "=%+*%*=     %##+ -++#%@#-   -.-*+=*--=+*=#=-+*--++*- -                     =*-#@=*+@=                      --.    +#+=  ", ".+#@##@=   +*@*-*@*@-=-  -***@#@****+%@@#@%@#@*+++**++-   -             :-+%%@#***+-=                     :=.   +**--   ", ".+=*=-=#:-%##*+@%+-+#****@@+=#--#--.:     ----=*--@*+@**#*#***--   ===-+*+--=##=- --                  .--=:  -+*-.-     ", "  .***#%=*++*#@=*++%%=%==+=-   =-*==-**+=+==-        -+====+*=%+%=-+=-   --+==-=                 -=-+      -+=#%        ", "   .+*%-+--+=---*+-%-*----*-+--=--.:.-:.:==-+-+-+-=--       =--+*++%#-*-+*-.      --=---=----=-         -++=-=.         ", "     :=-+-++=---=%=--=----=+++--+-=---            =+-++*++ -        =-##*****-=-+---=---= -  =-- -=--==+***.            ", "     :+-==+*#%%*#-+++@%--=@*---*++*=#%%%-*. :          =---+*++= ::       :-*++--==@=%%-=%---=%--#%###+--               ", "      =+=#==*##*+===-=- -*+=*-**-===-  -:+-#%= -           -=--+=*=-=-           -*=*-*-=----=---                       ", "       +*@#***--=-+++-++++*--++*****+*+#=+. --=+*-             -=--++++=:         +***+**-                              ", "      +--*##=+***#+++------------ ---++*=*@%*-*--+*-              -**=-#%+.       -%%++-*%*                             ", "      -+*=--=--  --++@%%++*+-            -=*+#**- ==+                .**++-==     -===++*+-                             ", "     :=-==--=-+-%=--+=+---*+*#-            ---++-- --+                 .+*+**+      =+++=%-                             ", "       -=.--  --*%%%%@---+*%=#-=            ---+#+  +#-                   ===*+      ---=-                              ", "                 ---+=-+-@@--=-+             -*=-+* -@+                    :*-==     -+-                                ", "                  -%=#@%**+*#*@+              ==*-=- *@-                     -##*                                       ", "                    ------=-==*=              -+- =- -#-++-                    --                                       ", "                              -==-**+*+*::    *-- %* #-*+#%*=--                =*                                       ", "                              =--       :=.  -   -= -++=+-+-*---                                                        ", "                             -+=    .=- :=.--=  --  -=- +++==%=-                                                        ", "                             ++    -+===-+. ----    +-   -%-*%=#=                                                       ", "                             ++    .-*+=.         +*-     --=+-=----                                                    ", "                             =-*                -*#=-                                                                   ", "                              - *--          --*+ -                                                                     ", "                               =-.#*-=+==+==%%*---                                                                      "];
+const ART_COLUMNS=58,ART_ROWS=46;
+function makeArt(draw){
+ const surface=document.createElement("canvas");surface.width=ART_COLUMNS;surface.height=ART_ROWS;
+ const art=surface.getContext("2d");draw(art,ART_COLUMNS,ART_ROWS);
+ const pixels=art.getImageData(0,0,ART_COLUMNS,ART_ROWS).data;
+ return Array.from({length:ART_ROWS},(_,y)=>{
+  let row="";
+  for(let x=0;x<ART_COLUMNS;x++)row+=RAMP[Math.floor(pixels[(y*ART_COLUMNS+x)*4+3]/255*9)];
+  return row;
+ });
+}
+function drawRose(art,w,h){
+ art.fillStyle=art.strokeStyle="#fff";art.lineWidth=1.6;art.lineCap="round";art.lineJoin="round";
+ art.beginPath();art.moveTo(29,20);art.bezierCurveTo(27,27,32,34,29,44);art.stroke();
+ art.beginPath();art.moveTo(29,31);art.bezierCurveTo(24,27,20,28,17,25);art.bezierCurveTo(21,24,26,26,29,29);art.fill();
+ art.beginPath();art.moveTo(29,36);art.bezierCurveTo(34,31,38,32,41,29);art.bezierCurveTo(38,35,34,38,29,38);art.fill();
+ art.beginPath();art.ellipse(29,14,9,7.5,0,0,Math.PI*2);art.fill();
+ art.beginPath();art.ellipse(24,14,5,6.5,-.35,0,Math.PI*2);art.fill();
+ art.beginPath();art.ellipse(34,14,5,6.5,.35,0,Math.PI*2);art.fill();
+ art.beginPath();art.ellipse(29,11,5.5,5,0,Math.PI,Math.PI*2);art.fill();
+ art.beginPath();art.arc(29,14,4.2,.25,Math.PI*1.8);art.stroke();
+ art.beginPath();art.moveTo(29,20);art.bezierCurveTo(24,18,23,15,25,12);art.stroke();
+}
+function drawLetter(art,w,h){
+ art.fillStyle="#fff";art.font='italic 600 38px Georgia, "Times New Roman", serif';
+ art.textAlign="center";art.textBaseline="middle";art.fillText("K",21,24);
+ art.save();art.translate(44,12);art.scale(.72,.72);art.beginPath();art.moveTo(0,7);
+ art.bezierCurveTo(-3,4,-10,-1,-8,-6);art.bezierCurveTo(-6,-11,-1,-10,0,-5);
+ art.bezierCurveTo(2,-11,8,-11,9,-6);art.bezierCurveTo(10,-1,4,4,0,7);art.fill();art.restore();
+}
+const RAMP=" .:-=+*#%@";
+const IMG1=makeArt(drawRose),IMG2=makeArt(drawLetter);
 document.getElementById("t").textContent=TITLE;document.getElementById("m").textContent=MESSAGE;document.getElementById("f").textContent=FROM;
 
-const RAMP=" .:-=+*#%@",NU=38,NV=13,T3=2*Math.PI/3;
+const NU=38,NV=13,T3=2*Math.PI/3;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeO=t=>1-Math.pow(1-t,3);
 const hash=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x)};
 
@@ -85,11 +116,8 @@ function layout(){
  const PW=portrait?340:400,d=srcs.map(s=>{const wc=PW/s.C;return{wc,hc:wc*2,h:s.R*wc*2}});
  for(let i=0;i<NI;i++){const g=GRP[i],s=srcs[g],dd=d[g],c=loc[i];SZ[i]=dd.wc*1.9;
   const lx=(c[0]-s.C/2)*dd.wc,ly=(s.R/2-c[1])*dd.hc,lz=(c[2]-5)*2.4;
-  let ox=g?PW*.54:-PW*.54,oy=0;if(portrait){ox=0;oy=g?-d[1].h*.55:d[0].h*.55}
-  L1[3*i]=lx+ox;L1[3*i+1]=ly+oy;L1[3*i+2]=lz;
-  if(portrait){L3[3*i]=lx;L3[3*i+1]=ly+(g?-1:1)*(d[g].h*.5+210);L3[3*i+2]=lz-220}
-  else{const th=g?-.55:.55,cs=Math.cos(th),sn=Math.sin(th);
-   L3[3*i]=lx*cs+lz*sn+(g?1:-1)*PW*.98;L3[3*i+1]=ly+15;L3[3*i+2]=-lx*sn+lz*cs-150}}
+  L1[3*i]=lx;L1[3*i+1]=ly;L1[3*i+2]=lz;
+  L3[3*i]=lx;L3[3*i+1]=ly+15;L3[3*i+2]=lz-150}
 }
 function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
  portrait=H>W*1.05;k=portrait?Math.min(W/560,H/1050):Math.min(W/1300,H/720);
@@ -118,19 +146,19 @@ function updateLily(B,t,spin){
   lilyPos[3*j]=x*cs+z*sn;lilyPos[3*j+1]=y;lilyPos[3*j+2]=-x*sn+z*cs}
 }
 
-/* chronologie : 4 scènes, ~52 s en boucle */
-const HOLD=[1.5,10,12,13],TR=4.5,CYCLE=HOLD.reduce((s,h)=>s+h+TR,0);
-const ALPHA=[[.4,.4,.4],[1,1,.4],[.4,.4,1],[.9,.9,1]],SIZEM=[[.6,.6,.7],[1,1,.55],[.6,.6,1],[1,1,1]],PITCH=[.1,.08,.5,.2];
-function state(t){let tt=t%CYCLE;for(let s=0;s<4;s++){if(tt<HOLD[s])return{a:s,b:s,p:0,tt};tt-=HOLD[s];if(tt<TR)return{a:s,b:(s+1)%4,p:tt/TR,tt:0};tt-=TR}}
+/* chronologie : rose, lys 3D, K et coeur */
+const HOLD=[10,12,13],TR=4.5,CYCLE=HOLD.reduce((s,h)=>s+h+TR,0);
+const ALPHA=[[1,0,0],[.4,.4,1],[0,1,0]],SIZEM=[[1,1,.7],[.6,.6,1],[0,1,0]],PITCH=[.1,.5,.2];
+function state(t){let tt=t%CYCLE;for(let s=0;s<3;s++){if(tt<HOLD[s])return{a:s,b:s,p:0,tt};tt-=HOLD[s];if(tt<TR)return{a:s,b:(s+1)%3,p:tt/TR,tt:0};tt-=TR}}
 let time=0,spin=0,last=performance.now(),paused=false,shown=-1;
-if(matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){time=HOLD[0]+HOLD[1]+HOLD[2]+3*TR+4;paused=true}
+if(matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){time=HOLD[0]+TR+HOLD[1]+TR+4;paused=true}
 const A=[0,0,0],Bt=[0,0,0];
 function tgt(s,i,o){
- if(GRP[i]<2){const q=s===1?L1:s===3?L3:null;
+ if(GRP[i]<2){const q=s===0&&GRP[i]===0?L1:s===2&&GRP[i]===1?L3:null;
   if(q){o[0]=q[3*i];o[1]=q[3*i+1];o[2]=q[3*i+2]}else cloud(i,o)}
  else{const j=3*(i-NI);
-  if(s===2){o[0]=lilyPos[j]*1.7;o[1]=lilyPos[j+1]*1.7+40;o[2]=lilyPos[j+2]*1.7}
-  else if(s===3){o[0]=lilyPos[j];o[1]=lilyPos[j+1]+40;o[2]=lilyPos[j+2]}
+  if(s===1){o[0]=lilyPos[j]*1.7;o[1]=lilyPos[j+1]*1.7+40;o[2]=lilyPos[j+2]*1.7}
+  else if(s===2){o[0]=lilyPos[j];o[1]=lilyPos[j+1]+40;o[2]=lilyPos[j+2]}
   else cloud(i,o)}}
 function cloud(i,o){const p=phs[i];o[0]=cl[3*i]+Math.sin(time*.35+p)*16;o[1]=cl[3*i+1]+Math.cos(time*.3+p*2)*16;o[2]=cl[3*i+2]+Math.sin(time*.25+p*3)*16}
 
@@ -139,12 +167,12 @@ const capEl=document.getElementById("cap"),finEl=document.getElementById("fin");
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;if(!paused){time+=dt;spin+=dt*.45}
  const st=state(time),fade=clamp(time/2.5);
- const B=st.a===2&&st.b===2?easeO(clamp(st.tt/9)):(st.a===3||(st.a===2&&st.b===3))?1:0;
+ const B=st.a===1&&st.b===1?easeO(clamp(st.tt/9)):(st.a===2||(st.a===1&&st.b===2))?1:0;
  updateLily(B,time,spin);
  const pe=ease(st.p),pitch=PITCH[st.a]+(PITCH[st.b]-PITCH[st.a])*pe,yaw=Math.sin(time*.23)*.42;
  const cy=Math.cos(yaw),sy_=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),F=1200;
  ctx.globalAlpha=1;ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- const gl=(st.a===2||st.a===3?1:0)*(1-pe)+(st.b===2||st.b===3?1:0)*pe;ctx.globalAlpha=gl;ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ const gl=(st.a===1?1:0)*(1-pe)+(st.b===1?1:0)*pe;ctx.globalAlpha=gl;ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
  cnt.fill(0);
  for(let i=0;i<N;i++){const g=GRP[i];tgt(st.a,i,A);let x=A[0],y=A[1],z=A[2],al=ALPHA[st.a][g],sm=SIZEM[st.a][g];
   if(st.a!==st.b){tgt(st.b,i,Bt);const m=ease(clamp(st.p*1.5-stg[i]*.5)),sw=Math.sin(Math.PI*m)*170;
@@ -160,7 +188,7 @@ function frame(now){
   if(Math.abs(sa[i]-la)>.04){ctx.globalAlpha=sa[i];la=sa[i]}
   ctx.drawImage(atlas,CH[i]*SP,COL[i]*SP,SP,SP,sx[i]-s/2,sy[i]-s/2,s,s)}
  const dom=st.p<.5?st.a:st.b;
- if(dom!==shown){shown=dom;capEl.textContent=CAPS[dom];capEl.classList.toggle("on",dom===1||dom===2);finEl.classList.toggle("on",dom===3)}
+ if(dom!==shown){shown=dom;capEl.textContent=CAPS[dom];capEl.classList.toggle("on",dom===1);finEl.classList.toggle("on",dom===2)}
  requestAnimationFrame(frame)}
 addEventListener("pointerdown",()=>{paused=!paused});
 resize();requestAnimationFrame(frame);
