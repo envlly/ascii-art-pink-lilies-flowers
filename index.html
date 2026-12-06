@@ -15,7 +15,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  border:2px solid #d28b96;border-radius:16px;box-shadow:4px 4px 0 #f3c3d0;color:#4a2f3d;font:500 12px/1.35 "Zen Maru Gothic","DotGothic16",sans-serif;z-index:5}
 #pl-head{display:block;width:100%;padding:5px 10px;cursor:pointer;font:11px "DotGothic16",monospace;color:#e07aa6;text-align:center;
  background:repeating-linear-gradient(135deg,#fbd9e6 0 8px,#fdeaf1 8px 16px);border:2px solid #e08fb4;border-radius:999px}
-#pl-list{list-style:none;margin:10px 0 0;padding:0}
+#pl-list{list-style:none;margin:10px 0 0;padding:0;max-height:min(52vh,420px);max-height:min(52dvh,420px);overflow-y:auto;overscroll-behavior:contain}
 #pl-list li{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:start;padding:8px 0 7px;border-bottom:1.5px dotted #efb5c8;cursor:pointer}
 #pl-list .n{color:#e58fb4;font-family:"DotGothic16",monospace}
 #pl-list .d{color:#c9a0b0;font-family:"DotGothic16",monospace;text-align:right}
@@ -318,7 +318,7 @@ const TRACKS=[
  {title:"unknown feelings",artist:"Novulent",src:"audio/unknown-feelings.mp3",time:""},
  {title:"teeth",artist:"you re6ce",src:"audio/teeth.mp3",time:""},
  {title:"Benny Boy",artist:"",src:"audio/benny-boy.mp3",time:""},
- {title:"Southside Honestly",artist:"G Herbo ft. Juice WRLD",src:"audio/southside-honestly.mp3",time:""},
+ {title:"Honestly",artist:"G Herbo ft. Juice WRLD",src:"audio/southside-honestly.mp3",time:""},
  {title:"Spend It",artist:"Juice WRLD",src:"audio/spend-it.mp3",time:""}
 ];
 (function(){
